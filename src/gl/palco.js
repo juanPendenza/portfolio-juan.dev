@@ -15,7 +15,13 @@ export function criaPalco(canvas, { celular, reduzido = false }) {
   const escuro = cor('--fundo');
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !celular, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, celular ? 1.5 : 1.75));
+  // sin placa de video (el navegador dibuja el WebGL con el procesador: SwiftShader, llvmpipe), cada cuadro completo traba
+  // la página entera; ahí la escena va a media resolución y a ~15 cuadros/s. Con GPU de verdad, nada cambia.
+  const gl = renderer.getContext();
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const placa = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+  const software = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(placa);
+  renderer.setPixelRatio(software ? 0.5 : Math.min(window.devicePixelRatio, celular ? 1.5 : 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -29,6 +35,17 @@ export function criaPalco(canvas, { celular, reduzido = false }) {
   const fundo = criaFundo({ renderer, brasa, grafite, escuro, celular });
   cena.add(fundo.grupo);
   const caio = criaCaio({ cena, brasa, celular, topoPedra: fundo.topoPedra });
+
+  // los shaders se compilan en segundo plano (KHR_parallel_shader_compile) en vez de trabar el primer cuadro; hasta que
+  // estén listos, el canvas no dibuja y se ve el grafito de la página. Lo mismo cuando llega el personaje.
+  let compilando = 0;
+  const prepara = () => {
+    compilando++;
+    const fim = () => { compilando--; };
+    renderer.compileAsync(cena, camera).then(fim, fim);
+  };
+  prepara();
+  caio.promessa.then(prepara);
 
   // estado que viene de afuera
   const estado = {
@@ -97,8 +114,9 @@ export function criaPalco(canvas, { celular, reduzido = false }) {
 
   function quadro() {
     const agora = performance.now();
+    if (software && !estado.parado && agora - antes < 66) return; // ~15 cuadros/s sin GPU
     const bruto = (agora - antes) / 1000;
-    const dt = Math.min(bruto, 1 / 20);
+    const dt = Math.min(bruto, software ? 0.1 : 1 / 20);
     antes = agora;
     if (estado.parado) return;
     ajustaResolucao(bruto);
@@ -148,7 +166,7 @@ export function criaPalco(canvas, { celular, reduzido = false }) {
     fundo.uniforms.uTempo.value = tempo;
     caio.passo(dt, luz);
     if (luz !== luzAntes) { renderer.setClearColor(fundoCor.copy(grafite).lerp(escuro, luz)); luzAntes = luz; }
-    renderer.render(cena, camera);
+    if (!compilando) renderer.render(cena, camera);
   }
 
   // proyección de las esquinas de la tarjeta en la pantalla (px), para que la imagen del case nazca encima de ella; null si

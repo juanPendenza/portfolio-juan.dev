@@ -25,10 +25,22 @@ export function criaRolagem({ celular }) {
     };
   }
 
+  // en el táctil, el scroll y la altura de la página se guardan cuando cambian: leer scrollHeight en cada cuadro
+  // obligaba al navegador a recalcular el layout 60 veces por segundo
+  let yToque = window.scrollY;
+  let limToque = 1;
+  if (!lenis) {
+    const medeLimite = () => { limToque = Math.max(1, document.documentElement.scrollHeight - innerHeight); };
+    medeLimite();
+    window.addEventListener('resize', medeLimite);
+    new ResizeObserver(medeLimite).observe(document.body);
+    window.addEventListener('scroll', () => { yToque = window.scrollY; }, { passive: true });
+  }
+
   let p = 0;
-  const limite = () => Math.max(1, lenis ? lenis.limit : document.documentElement.scrollHeight - innerHeight);
+  const limite = () => (lenis ? Math.max(1, lenis.limit) : limToque);
   const alvo = () => {
-    const y = lenis ? lenis.animatedScroll : window.scrollY;
+    const y = lenis ? lenis.animatedScroll : yToque;
     return Math.min(1, Math.max(0, y / limite()));
   };
 
