@@ -18,7 +18,7 @@ export const PROJETOS = [
   },
   {
     id: 'portfolio', nome: 'Portfolio', tipo: 'Portfolio personal', ano: 2026, papel: 'Diseño y desarrollo de mi portfolio personal',
-    link: null, // [completar] el link cuando el sitio esté en línea
+    link: 'https://portfolio-juan-dev.vercel.app/',
     texto: [
       'Creé y desarrollé este portfolio que estás visitando.',
       'Creado con el objetivo de mostrar mis capacidades y nuevas habilidades.',
