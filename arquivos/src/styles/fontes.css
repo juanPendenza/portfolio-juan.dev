@@ -1,0 +1,8 @@
+/* Geist (OFL) en todo; Zodiak Italic (Fontshare, licencia FFL en src/fonts/) solo en el destacado del título.
+   Los @import van antes de todo (regla del CSS). */
+@import '@fontsource-variable/geist/wght.css';
+@font-face {
+  font-family: 'Zodiak';
+  src: url('../fonts/Zodiak-VariableItalic.woff2') format('woff2-variations'), url('../fonts/Zodiak-VariableItalic.woff2') format('woff2');
+  font-weight: 100 900; font-style: italic; font-display: swap;
+}

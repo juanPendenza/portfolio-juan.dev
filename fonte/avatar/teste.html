@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caio: prueba del avatar</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0c0b0a; overflow: hidden; }
+  canvas { display: block; }
+  #info { position: fixed; left: 12px; top: 10px; color: #aaa; font: 12px/1.4 ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<div id="info"></div>
+<script type="module">
+// Prueba del .glb: ?m=juan.glb&clip=parado&cam=frente|cima|lado|costas&t=segundos (t fija el cuadro)
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const q = new URLSearchParams(location.search);
+const arquivo = q.get('m') || 'juan.glb';
+const cam = q.get('cam') || 'frente';
+const tFixo = q.has('t') ? parseFloat(q.get('t')) : null;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+
+const cena = new THREE.Scene();
+cena.background = new THREE.Color(0x0c0b0a);
+cena.add(new THREE.HemisphereLight(0xfff1e0, 0x2a1a12, 1.6));
+const sol = new THREE.DirectionalLight(0xffffff, 2.2);
+sol.position.set(1.5, 3, 2.5);
+cena.add(sol);
+cena.add(new THREE.GridHelper(2, 8, 0x553322, 0x2a1d16));
+cena.add(new THREE.AxesHelper(0.3));
+
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.05, 50);
+const vistas = {
+  frente: [[0, 1.0, 4.2], [0, 0.92, 0]],
+  rosto: [[0, 1.62, 1.0], [0, 1.6, 0]],
+  cima: [[0, 4.6, 1.6], [0, 0.6, 0]],
+  lado: [[4.2, 1.0, 0], [0, 0.92, 0]],
+  costas: [[0, 1.0, -4.2], [0, 0.92, 0]],
+};
+const [p, alvo] = vistas[cam] || vistas.frente;
+camera.position.set(...p);
+camera.lookAt(...alvo);
+
+const relogio = new THREE.Timer();
+let mixer;
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+loader.load(`/modelo/${arquivo}`, (gltf) => {
+  cena.add(gltf.scene);
+  mixer = new THREE.AnimationMixer(gltf.scene);
+  const nomes = gltf.animations.map((a) => `${a.name} ${a.duration.toFixed(2)}s`);
+  const clipe = THREE.AnimationClip.findByName(gltf.animations, q.get('clip') || 'parado') || gltf.animations[0];
+  mixer.clipAction(clipe).play();
+  if (tFixo !== null) mixer.setTime(tFixo);
+  else mixer.update(0);
+  gltf.scene.updateMatrixWorld(true);
+  const caixa = new THREE.Box3();
+  gltf.scene.traverse((o) => { if (o.isSkinnedMesh) { o.frustumCulled = false; o.computeBoundingBox?.(); caixa.expandByObject(o, true); } });
+  const dados = { clipes: nomes, caixa: [caixa.min.toArray().map((v) => +v.toFixed(3)), caixa.max.toArray().map((v) => +v.toFixed(3))] };
+  document.getElementById('info').textContent = `${arquivo} | ${clipe.name} | ${nomes.join(', ')}`;
+  window.__pronto = dados;
+}, undefined, (e) => { console.error(e); window.__pronto = { erro: String(e) }; });
+
+function quadro() {
+  relogio.update(); const dt = relogio.getDelta();
+  if (mixer && tFixo === null) mixer.update(dt);
+  renderer.render(cena, camera);
+  requestAnimationFrame(quadro);
+}
+quadro();
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

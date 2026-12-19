@@ -1,0 +1,27 @@
+:root {
+  /* papeles de la paleta: el 3D lee --brasa, --grafite y --fundo de aquí. El --grafite se repite en el index.html (el
+     fondo de la primera pintura y el theme-color), que carga antes de esta hoja: si cambias uno, cambia el otro */
+  --grafite: #2a2521;          /* la página antes de que se encienda la luz */
+  --fundo: #120a07;            /* el oscuro alrededor del pozo, con la luz encendida */
+  --barra-acesa: #1a0b06;      /* el color de la barra del navegador en el celular después de que se enciende la luz */
+  --brasa: #ff5a1a;            /* la luz y el acento */
+  --brasa-quente: #ffb15c;
+  --texto: #f5eee8;
+  --texto-2: rgba(245, 238, 232, 0.64);
+  --texto-3: rgba(245, 238, 232, 0.42);
+  --linha: rgba(245, 238, 232, 0.16);
+  --vidro: rgba(24, 15, 11, 0.58);
+  --painel: #140c09;
+
+  --f-texto: 'Geist Variable', 'Geist', system-ui, sans-serif;
+  --f-destaque: 'Zodiak', 'Times New Roman', serif;
+
+  /* unidad de sitio: 1 px de diseño hasta 1280 y se encoge debajo, nunca crece */
+  --su: min(1px, 100vw / 1280);
+  --margem: max(20px, calc(32 * var(--su)));
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);       /* easeOutQuint */
+  --curva-io: cubic-bezier(0.65, 0, 0.35, 1);    /* easeInOutCubic */
+}
+@media (max-width: 760px) {
+  :root { --su: min(1px, 100vw / 390); --margem: 20px; }
+}

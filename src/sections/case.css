@@ -1,0 +1,74 @@
+/* la página del proyecto, encima de la escena detenida */
+.case { position: fixed; inset: 0; z-index: 40; }
+.case.sobre { z-index: 55; } /* abierto desde la lista: entra encima de ella */
+.case-fundo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.case::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(6, 20, 12, 0.55), rgba(6, 14, 10, 0.86));
+}
+.case-topo {
+  position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 74px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 var(--margem);
+  background: linear-gradient(rgba(6, 14, 10, 0.85), rgba(6, 14, 10, 0));
+}
+.case-acoes { display: flex; gap: 8px; }
+.case-rolagem {
+  position: absolute; inset: 0; z-index: 2; overflow-y: auto; overscroll-behavior: contain; outline: none;
+}
+/* la columna del case: la portada cabe en la pantalla con el nombre justo debajo (la portada tiene 1.739 de proporción) */
+.case-miolo {
+  width: min(1120px, calc(100% - 2 * var(--margem)), calc((100svh - 250px) * 1.739));
+  margin: 0 auto; padding: 92px 0 140px;
+}
+
+.moldura {
+  margin: 0; border-radius: 18px; overflow: hidden; background: #0e1c14;
+  box-shadow: 0 0 0 1px rgba(226, 255, 238, 0.5), 0 0 46px color-mix(in srgb, var(--brasa) 22%, transparent), 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+.moldura img { width: 100%; height: auto; }
+.case-capa { aspect-ratio: 1600 / 920; }
+.case-capa img { height: 100%; object-fit: cover; object-position: top; }
+
+.case-info {
+  display: grid; grid-template-columns: 5fr 6fr; gap: 64px;
+  margin: 40px 0 104px;
+}
+.case-nome { margin: 0 0 12px; font-size: clamp(40px, 5vw, 64px); font-weight: 400; letter-spacing: -0.045em; line-height: 1; }
+.case-tipo { margin: 0; font-size: 16px; color: var(--texto-2); }
+.case-ficha { display: flex; gap: 40px; margin: 32px 0 0; }
+.case-ficha dt { font-size: 12px; color: var(--texto-3); margin-bottom: 4px; }
+.case-ficha dd { margin: 0; font-size: 15px; }
+.case-texto p { margin: 0 0 18px; font-size: 18px; line-height: 1.55; color: var(--texto-2); }
+.case-texto p:first-child { color: var(--texto); }
+.case-print { margin-bottom: 40px; }
+
+/* el final del case: los tres proyectos siguientes, lado a lado */
+
+/* entrada y salida del contenido (la portada entra volando, aparte) */
+.case-topo, .case-fundo, .case::before { transition: opacity 0.45s var(--curva); }
+.case.entrando .case-topo, .case.entrando .case-fundo, .case.entrando::before { opacity: 0; }
+.case.saindo .case-rolagem { opacity: 0; transition: opacity 0.35s var(--curva); }
+.case.saindo .case-topo, .case.saindo .case-fundo, .case.saindo::before { opacity: 0; }
+.case-capa.voando { visibility: hidden; }
+
+/* la imagen que vuela de la tarjeta a la portada */
+.voo {
+  position: fixed; left: 0; top: 0; z-index: 45; pointer-events: none; transform-origin: 0 0;
+  border-radius: 14px; overflow: hidden; background-size: cover; background-position: top center;
+  box-shadow: 0 0 0 1px rgba(226, 255, 238, 0.5), 0 0 46px color-mix(in srgb, var(--brasa) 22%, transparent);
+}
+
+@media (max-width: 760px) {
+  .case-topo { height: 64px; }
+  .case-miolo { padding-top: 76px; padding-bottom: 96px; }
+  .moldura { border-radius: 12px; }
+  .case-info { grid-template-columns: 1fr; gap: 28px; margin: 36px 0 64px; }
+  .case-texto p { font-size: 16px; }
+  .case-print { margin-bottom: 24px; }
+  .case-acoes .redondo { width: 36px; height: 36px; }
+}
+
+
+/* el botón "Ver sitio": debajo de la ficha, con el vidrio de los otros botones */
+.case-link { margin-top: 22px; align-self: flex-start; }
+.case-link[hidden] { display: none; }

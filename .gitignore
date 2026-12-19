@@ -1,0 +1,8 @@
+# lo que se reinstala o se genera solo: no va al repositorio
+node_modules/
+dist/
+# descargas temporales del cambio de avatar
+fonte/avatar/baixados/
+# archivos del sistema
+.DS_Store
+Thumbs.db

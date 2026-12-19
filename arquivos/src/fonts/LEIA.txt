@@ -1,0 +1,4 @@
+Descarga Zodiak de Fontshare (gratuita para uso comercial, licencia FFL; el archivo no puede venir en el paquete) y pon
+aquí el Zodiak-VariableItalic.woff2 (ver la Parte 2 del prompt). El zip está en
+https://api.fontshare.com/v2/fonts/download/zodiak, y el archivo queda en su carpeta Fonts/WEB/fonts/.
+El src/styles/fontes.css ya apunta a él.

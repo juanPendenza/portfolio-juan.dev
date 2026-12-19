@@ -1,0 +1,56 @@
+/* el hero queda fijo encima de la escena y desaparece al comienzo del descenso (por hito, no atado al scroll) */
+.hero {
+  position: fixed; inset: 0; z-index: 10; pointer-events: none;
+  display: grid; place-items: center;
+  transition: opacity 0.55s var(--curva), transform 0.8s var(--curva);
+}
+.hero.fora { opacity: 0; transform: scale(0.96); }
+.hero-titulo {
+  margin: 0; text-align: center; font-weight: 400;
+  font-size: clamp(26px, calc(min(100vw, 100vh) * 0.066), 64px);
+  line-height: 1.02; letter-spacing: -0.045em; color: var(--texto);
+  text-shadow: 0 1px 2px rgba(4, 14, 9, 0.5), 0 2px 30px rgba(4, 18, 10, 0.7);
+  position: relative; isolation: isolate;
+}
+/* halo oscuro y difuso detrás del título, para que se lea sobre el brillo de la escena (sin backdrop-filter: traba el scroll) */
+.hero-titulo::before {
+  content: ''; position: absolute; z-index: -1; inset: -0.9em -1.1em; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(3, 12, 7, 0.72), rgba(3, 12, 7, 0.5) 45%, rgba(3, 12, 7, 0.18) 75%, rgba(3, 12, 7, 0));
+}
+.hero-linha { display: block; }
+/* nombre largo: el título sigue en dos líneas, más chico, para no salir del hueco del anillo */
+.hero-titulo.nome-longo .hero-linha { font-size: 0.6em; }
+.hero-titulo.nome-longo .hero-linha + .hero-linha { font-size: 0.72em; } /* "Desarrollador web.", un poco más grande */
+.hero-titulo em { font-size: 1.08em; letter-spacing: -0.02em; padding-right: 0.04em; }
+.hero-lado {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 240px; margin: 0; font-size: 15px; line-height: 1.42; color: var(--texto-2);
+}
+.hero-esq { left: var(--margem); }
+/* texto de la izquierda en tres líneas fijas: cada frase en su línea, el ancho lo da la más larga */
+.hero-tres-linhas { width: max-content; }
+.hero-tres-linhas > span { display: block; white-space: nowrap; }
+.hero-dir { right: var(--margem); }
+/* entrada: el título nace en su lugar (primera pintura) y los textos de los lados llegan con la luz */
+.js .hero-lado { opacity: 0; transition: opacity 0.9s var(--curva) 0.25s; }
+.luz-acesa .hero-lado { opacity: 1; }
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .hero-lado { width: 180px; font-size: 14px; }
+}
+/* vertical: el texto arriba, el anillo en el hueco entre él y el botón de abajo, el título en el hueco del anillo. Las
+   cuentas del hueco (150 px arriba, 80 abajo, radio hasta 60% del ancho) son las mismas de src/gl/camera.js */
+@media (orientation: portrait) {
+  .hero { bottom: auto; height: 100vh; height: 100svh; padding: 150px 0 80px; }
+  .hero-titulo { font-size: clamp(24px, min(8.8vw, calc(0.157 * min(60vw, (100vh - 230px) / 2))), 64px); }
+  .hero-lado { top: 76px; transform: none; width: auto; max-width: 330px; font-size: 15px; }
+  .hero-esq { left: var(--margem); right: var(--margem); }
+  .hero-dir { display: none; }
+  .hero-titulo.nome-longo .hero-linha { font-size: 0.5em; }
+  .hero-titulo.nome-longo .hero-linha + .hero-linha { font-size: 0.6em; }
+}
+@supports (height: 100svh) {
+  @media (orientation: portrait) {
+    .hero-titulo { font-size: clamp(24px, min(8.8vw, calc(0.157 * min(60vw, (100svh - 230px) / 2))), 64px); }
+  }
+}

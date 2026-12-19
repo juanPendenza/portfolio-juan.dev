@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>juan.dev | Portfolio</title>
+  <meta name="description" content="Juan Pablo Pendenza. Creo tu sitio web, lo publico y lo mantengo para que siga creciendo.">
+  <meta name="theme-color" content="#212825">
+  <link rel="icon" href="./marca.svg" type="image/svg+xml">
+  <!-- primera pintura: la página ya en el grafito y el título en su lugar. La hoja del sitio viene en <link> (retiene la
+       pintura hasta llegar), nunca por el JS. Lo que entra por hito solo se esconde con el JS en marcha (clase .js); si no
+       carga en 4 s, el seguro se suelta y la página aparece entera. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      setTimeout(function () { if (!window.__magmaViva) d.classList.remove('js'); }, 4000);
+    })();
+  </script>
+  <style>
+    html { background: #212825; color: #eef5f1; }
+    body { margin: 0; }
+    .js .marco { opacity: 0; }
+  </style>
+  <link rel="stylesheet" href="./src/styles/site.css">
+</head>
+<body>
+  <a class="pular" href="#obras-titulo" data-abre="obras">Saltar a la lista de proyectos</a>
+  <canvas class="palco" aria-hidden="true"></canvas>
+
+  <!-- @secao barra -->
+
+  <main class="trilho">
+    <!-- @secao hero -->
+  </main>
+
+  <!-- @secao pe -->
+  <!-- @secao etiqueta -->
+  <!-- @secao case -->
+  <!-- @secao obras -->
+  <!-- @secao menu -->
+  <!-- @secao contato -->
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
