@@ -9,6 +9,14 @@
 
 export const PROJETOS = [
   {
+    id: 'animus', nome: 'Animus', tipo: 'Página inspirada en Assassin’s Creed', ano: 2026, papel: 'Diseño y desarrollo de la página',
+    link: 'https://juanpendenza.github.io/animus/',
+    texto: [
+      'Creé una página inspirada en el Animus, el lugar entre la realidad y los recuerdos de Assassin’s Creed.',
+      'Tiene el nombre en metal líquido, una escena en 3D y una malla que se arma y se deshace al mover el ratón.',
+    ],
+  },
+  {
     id: 'pokemon-game', nome: 'Pokemon game', tipo: 'Juego para divertirse', ano: 2024, papel: 'Diseño y desarrollo del juego',
     link: 'https://juanpendenza.github.io/pokemon-game',
     texto: [

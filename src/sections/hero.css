@@ -30,13 +30,30 @@
 /* texto de la izquierda en tres líneas fijas: cada frase en su línea, el ancho lo da la más larga */
 .hero-tres-linhas { width: max-content; }
 .hero-tres-linhas > span { display: block; white-space: nowrap; }
-.hero-dir { right: var(--margem); }
+/* el ícono de scroll: rebota en la columna del botón de menú (38 px de ancho) */
+.hero-dir { right: var(--margem); width: 38px; display: grid; justify-items: center; }
+.hero-rola {
+  width: 30px; height: 55px; fill: none; stroke: var(--texto); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 1px 6px rgba(4, 18, 10, 0.8));
+  animation: rebota 1.8s infinite;
+}
+@keyframes rebota {
+  0%, 100% { transform: translateY(0); animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+  35% { transform: translateY(10px); animation-timing-function: cubic-bezier(0.3, 0, 0.5, 1); }
+  60% { transform: translateY(0); animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+  76% { transform: translateY(4px); animation-timing-function: cubic-bezier(0.3, 0, 0.5, 1); }
+  90% { transform: translateY(0); }
+}
+.hero.fora .hero-rola { animation-play-state: paused; }
+.reduzido .hero-rola { animation: none; }
 /* entrada: el título nace en su lugar (primera pintura) y los textos de los lados llegan con la luz */
 .js .hero-lado { opacity: 0; transition: opacity 0.9s var(--curva) 0.25s; }
 .luz-acesa .hero-lado { opacity: 1; }
 
 @media (max-width: 900px) and (orientation: landscape) {
   .hero-lado { width: 180px; font-size: 14px; }
+  .hero-dir { top: 66px; transform: none; width: 38px; }
+  .hero-rola { width: 24px; height: 44px; }
 }
 /* vertical: el texto arriba, el anillo en el hueco entre él y el botón de abajo, el título en el hueco del anillo. Las
    cuentas del hueco (150 px arriba, 80 abajo, radio hasta 60% del ancho) son las mismas de src/gl/camera.js */
@@ -44,8 +61,10 @@
   .hero { bottom: auto; height: 100vh; height: 100svh; padding: 150px 0 80px; }
   .hero-titulo { font-size: clamp(24px, min(8.8vw, calc(0.157 * min(60vw, (100vh - 230px) / 2))), 64px); }
   .hero-lado { top: 76px; transform: none; width: auto; max-width: 330px; font-size: 15px; }
-  .hero-esq { left: var(--margem); right: var(--margem); }
-  .hero-dir { display: none; }
+  /* en celulares angostos la letra se achica para dejarle lugar al ícono de scroll */
+  .hero-esq { left: var(--margem); right: var(--margem); font-size: min(15px, calc((100vw - 84px) / 19.8)); }
+  .hero-dir { top: 60px; left: auto; width: 36px; } /* debajo del botón de menú */
+  .hero-rola { width: 22px; height: 40px; }
   .hero-titulo.nome-longo .hero-linha { font-size: 0.5em; }
   .hero-titulo.nome-longo .hero-linha + .hero-linha { font-size: 0.6em; }
 }
