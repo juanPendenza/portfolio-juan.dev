@@ -9,6 +9,14 @@
 
 export const PROJETOS = [
   {
+    id: 'pendenza-tattoos', nome: 'Pendenza Tattoos', tipo: 'Página para estudio de tatuajes', ano: 2026, papel: 'Diseño y desarrollo de la página',
+    link: 'https://juanpendenza.github.io/pendenza-tattoos/',
+    texto: [
+      'Creé la página de Pendenza Tattoos, un estudio que diseña piezas únicas.',
+      'El objetivo: que el estudio muestre sus trabajos y reciba consultas desde un solo lugar.',
+    ],
+  },
+  {
     id: 'animus', nome: 'Animus', tipo: 'Página inspirada en Assassin’s Creed', ano: 2026, papel: 'Diseño y desarrollo de la página',
     link: 'https://juanpendenza.github.io/animus/',
     texto: [
